@@ -1,0 +1,29 @@
+# Deploy the API (Express + Socket.io) on Render: https://render.com
+# After deploy, set CLIENT_URL to your Vercel URL(s) and add MongoDB + Cloudinary env vars in the Render dashboard.
+
+services:
+  - type: web
+    name: nebula-social-api
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

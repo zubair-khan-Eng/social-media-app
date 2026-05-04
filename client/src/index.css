@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Match Redux: `document.documentElement.classList.toggle("dark", theme === "dark")` */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-glass: 1rem;
+}
+
+@layer base {
+  html.dark {
+    color-scheme: dark;
+    --bg-page: #070712;
+    --bg-elevated: rgba(255, 255, 255, 0.04);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --text-primary: #f4f4f8;
+    --text-muted: #9ca3af;
+    --accent-from: #a855f7;
+    --accent-to: #3b82f6;
+    --dot-online: #22c55e;
+    --ui-border: rgba(255, 255, 255, 0.1);
+    --ui-border-muted: rgba(255, 255, 255, 0.05);
+    --ui-border-strong: rgba(255, 255, 255, 0.15);
+    --ui-border-dashed: rgba(255, 255, 255, 0.2);
+    --ui-input-bg: rgba(0, 0, 0, 0.25);
+    --ui-input-bg-auth: rgba(0, 0, 0, 0.3);
+    --ui-upload-box-bg: rgba(0, 0, 0, 0.3);
+    --ui-hover: rgba(255, 255, 255, 0.05);
+    --ui-hover-strong: rgba(255, 255, 255, 0.1);
+    --ui-nav-active: rgba(255, 255, 255, 0.1);
+    --ui-dropdown-bg: rgba(0, 0, 0, 0.9);
+    --ui-caption-bg: rgba(0, 0, 0, 0.2);
+    --ui-bubble-other: rgba(255, 255, 255, 0.1);
+    --ui-spinner-track: rgba(255, 255, 255, 0.2);
+    --ui-avatar-ring: rgba(255, 255, 255, 0.1);
+    --ui-grid-tile: rgba(255, 255, 255, 0.05);
+    --ui-chip-inactive-bg: rgba(255, 255, 255, 0.05);
+    --ui-chip-inactive-hover: rgba(255, 255, 255, 0.1);
+    --glass-card-bg: rgba(255, 255, 255, 0.05);
+    --glass-card-shadow: rgba(0, 0, 0, 0.35);
+    --ui-skeleton-a: rgba(255, 255, 255, 0.05);
+    --ui-skeleton-b: rgba(255, 255, 255, 0.12);
+    --ui-orbs: 1;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+    --bg-page: #f4f6fb;
+    --bg-elevated: rgba(255, 255, 255, 0.72);
+    --border-glass: rgba(15, 23, 42, 0.08);
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --accent-from: #7c3aed;
+    --accent-to: #2563eb;
+    --dot-online: #16a34a;
+    --ui-border: rgba(15, 23, 42, 0.12);
+    --ui-border-muted: rgba(15, 23, 42, 0.06);
+    --ui-border-strong: rgba(15, 23, 42, 0.18);
+    --ui-border-dashed: rgba(15, 23, 42, 0.22);
+    --ui-input-bg: rgba(255, 255, 255, 0.96);
+    --ui-input-bg-auth: rgba(255, 255, 255, 0.98);
+    --ui-upload-box-bg: rgba(248, 250, 252, 0.95);
+    --ui-hover: rgba(15, 23, 42, 0.06);
+    --ui-hover-strong: rgba(15, 23, 42, 0.1);
+    --ui-nav-active: rgba(15, 23, 42, 0.08);
+    --ui-dropdown-bg: rgba(255, 255, 255, 0.97);
+    --ui-caption-bg: rgba(248, 250, 252, 0.95);
+    --ui-bubble-other: rgba(241, 245, 249, 0.98);
+    --ui-spinner-track: rgba(15, 23, 42, 0.14);
+    --ui-avatar-ring: rgba(15, 23, 42, 0.12);
+    --ui-grid-tile: rgba(241, 245, 249, 0.95);
+    --ui-chip-inactive-bg: rgba(241, 245, 249, 0.95);
+    --ui-chip-inactive-hover: rgba(226, 232, 240, 0.98);
+    --glass-card-bg: rgba(255, 255, 255, 0.82);
+    --glass-card-shadow: rgba(15, 23, 42, 0.08);
+    --ui-skeleton-a: rgba(15, 23, 42, 0.06);
+    --ui-skeleton-b: rgba(15, 23, 42, 0.12);
+    --ui-orbs: 0.55;
+  }
+
+  body {
+    @apply min-h-dvh font-sans antialiased transition-colors duration-300;
+    background: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  #root {
+    @apply min-h-dvh;
+  }
+}
+
+@layer components {
+  .nebula-field {
+    @apply w-full rounded-xl border px-4 py-3 text-sm outline-none ring-violet-500/30 focus:ring-2;
+    border-color: var(--ui-border);
+    background-color: var(--ui-input-bg);
+    color: var(--text-primary);
+  }
+  .nebula-field-compact {
+    @apply min-h-11 flex-1 rounded-xl border px-4 py-2 text-sm outline-none ring-violet-500/30 focus:ring-2;
+    border-color: var(--ui-border);
+    background-color: var(--ui-input-bg);
+    color: var(--text-primary);
+  }
+  .nebula-field-auth {
+    @apply w-full rounded-xl border px-4 py-3 text-sm outline-none ring-violet-500/40 focus:ring-2;
+    border-color: var(--ui-border);
+    background-color: var(--ui-input-bg-auth);
+    color: var(--text-primary);
+  }
+  .nebula-field-textarea {
+    @apply w-full resize-none rounded-xl border px-4 py-3 text-sm outline-none ring-violet-500/30 focus:ring-2;
+    border-color: var(--ui-border);
+    background-color: var(--ui-input-bg);
+    color: var(--text-primary);
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--ui-skeleton-a),
+      var(--ui-skeleton-b),
+      var(--ui-skeleton-a)
+    );
+    background-size: 200% 100%;
+  }
+}
+
+@utility bg-page {
+  background-color: var(--bg-page);
+}
+
+@utility text-muted {
+  color: var(--text-muted);
+}
+
+@utility gradient-accent {
+  background-image: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+}
